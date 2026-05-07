@@ -39,28 +39,28 @@ export default function SuperAdminLayout({
             flexShrink: 0,
           }}>
             <nav style={{ display: "flex", gap: 4 }}>
-               {["Dashboard", "Organizations", "Facilities", "Users", "Services", "Insurances", "Locations"].map(label => {
-                 const href = label === "Dashboard" ? "/super-admin" : `/super-admin/${label.toLowerCase()}`;
-                 const isActive = pathname === href;
-                 return (
-                   <Link key={label} href={href} style={{
-                     textDecoration: 'none',
-                     display: 'flex', alignItems: 'center',
-                     borderBottom: isActive ? `2px solid ${C.primary}` : `2px solid transparent`,
-                     padding: "0 14px", height: 52,
-                     color: isActive ? C.primary : C.textSub, 
-                     fontSize: 13, fontWeight: isActive ? 600 : 500,
-                     transition: "all 0.2s"
-                   }}>{label}</Link>
-                 );
-               })}
+              {["Dashboard", "Organizations", "Facilities", "Users", "Services", "Insurances", "Locations"].map(label => {
+                const href = label === "Dashboard" ? "/super-admin" : `/super-admin/${label.toLowerCase()}`;
+                const isActive = pathname === href;
+                return (
+                  <Link key={label} href={href} style={{
+                    textDecoration: 'none',
+                    display: 'flex', alignItems: 'center',
+                    borderBottom: isActive ? `2px solid ${C.primary}` : `2px solid transparent`,
+                    padding: "0 14px", height: 52,
+                    color: isActive ? C.primary : C.textSub,
+                    fontSize: 13, fontWeight: isActive ? 600 : 500,
+                    transition: "all 0.2s"
+                  }}>{label}</Link>
+                );
+              })}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{
                 width: 8, height: 8, borderRadius: "50%",
                 background: C.accent, boxShadow: `0 0 0 3px ${C.accentLight}`,
-              }}/>
-              <span style={{ fontSize: 12, color: C.muted }}>Live sync</span>
+              }} />
+
             </div>
           </header>
 
