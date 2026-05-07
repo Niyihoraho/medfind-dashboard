@@ -83,7 +83,7 @@ export function ConfirmModal({
           "w-12 h-12 rounded-full flex items-center justify-center mb-3 border-2 border-white shadow-sm animate-in zoom-in-50 duration-300",
           v.bg
         )}>
-          {React.cloneElement(v.icon as React.ReactElement, { className: 'h-5 w-5' })}
+          {React.cloneElement(v.icon as React.ReactElement<any>, { className: 'h-5 w-5' })}
         </div>
 
         <h2 className="text-lg font-bold text-[var(--med-deep)] mb-1">{title}</h2>

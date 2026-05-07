@@ -12,6 +12,7 @@ import { OrganizationForm } from '@/components/forms/OrganizationForm';
 import { Modal } from '@/components/ui/Modal'; 
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { Select } from '@/components/ui/Select';
+import Link from 'next/link';
 
 export default function OrganizationsPage() {
   const { data: organizations, isLoading } = useOrganizations();
@@ -251,9 +252,9 @@ export default function OrganizationsPage() {
                     <p className="text-xs text-muted-foreground">Managed under this network</p>
                   </div>
                 </div>
-                <Button variant="outline" size="sm" asChild>
-                  <Link href={`/super-admin/facilities?orgId=${viewingOrg.id}`}>Manage</Link>
-                </Button>
+                <Link href={`/super-admin/facilities?orgId=${viewingOrg.id}`}>
+                  <Button variant="outline" size="sm">Manage</Button>
+                </Link>
               </div>
             </div>
 
@@ -278,7 +279,7 @@ export default function OrganizationsPage() {
               <div className="flex gap-3">
                 <Select
                   value={selectedInsuranceId}
-                  onChange={(e) => setSelectedInsuranceId(e.target.value)}
+                  onChange={(e) => setSelectedInsuranceId(e.target.value ? Number(e.target.value) : '')}
                   options={[
                     { value: '', label: 'Search or select an insurance scheme...' },
                     ...(allInsurances?.filter(ins => !manageInsurancesOrg.insurances?.some((fi: any) => fi.insuranceId === ins.id)).map(ins => ({ value: ins.id, label: ins.name })) || [])

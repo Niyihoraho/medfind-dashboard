@@ -9,9 +9,9 @@ import { Input } from '@/components/ui/Input';
 const locationSchema = z.object({
   name: z.string().min(2, 'Name is required'),
   nameRw: z.string().optional().or(z.literal('')),
-  parentId: z.coerce.number().optional(),
-  lat: z.coerce.number().optional(),
-  lng: z.coerce.number().optional(),
+  parentId: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().optional()),
+  lat: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().optional()),
+  lng: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().optional()),
 });
 
 type LocationFormValues = z.infer<typeof locationSchema>;
@@ -24,12 +24,12 @@ interface LocationFormProps {
 }
 
 export function LocationForm({ type, parents, onSubmit, isLoading }: LocationFormProps) {
-  const { register, handleSubmit, formState: { errors } } = useForm<LocationFormValues>({
+  const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(locationSchema),
     defaultValues: {
       name: '',
       nameRw: '',
-      parentId: 0,
+      parentId: 0 as number,
     },
   });
 

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'default' | 'outline' | 'ghost' | 'danger';
+  variant?: 'default' | 'outline' | 'ghost' | 'danger' | 'secondary';
   size?: 'sm' | 'default' | 'lg' | 'icon';
   isLoading?: boolean;
 }
@@ -20,6 +20,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             'border border-[rgba(76,118,59,0.3)] bg-transparent hover:bg-[rgba(76,118,59,0.05)] text-[var(--med-primary)]': variant === 'outline',
             'hover:bg-[rgba(76,118,59,0.05)] text-[var(--med-primary)]': variant === 'ghost',
             'bg-red-600 text-white hover:bg-red-600/90': variant === 'danger',
+            'bg-gray-100 text-gray-900 hover:bg-gray-200': variant === 'secondary',
             'h-10 px-4 py-2': size === 'default',
             'h-9 rounded-md px-3': size === 'sm',
             'h-11 rounded-md px-8': size === 'lg',
