@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { useFacility, useServices, useInsuranceSchemes } from '@/lib/hooks';
 import { 
-  useAddFacilityService, 
-  useRemoveFacilityService, 
-  useAddFacilityInsurance, 
-  useRemoveFacilityInsurance 
+  useAdminAddFacilityService, 
+  useAdminRemoveFacilityService, 
+  useAdminAddFacilityInsurance, 
+  useAdminRemoveFacilityInsurance 
 } from '@/lib/hooks/useAdmin';
 import { Button } from '@/components/ui/Button';
 import { Trash2, Plus, ShieldPlus, ShieldCheck, Activity, Info } from 'lucide-react';
@@ -21,10 +21,10 @@ export function FacilityAssetsManager({ facilityId }: { facilityId: number }) {
   const { data: services, isLoading: isServicesLoading } = useServices();
   const { data: insurances, isLoading: isInsurancesLoading } = useInsuranceSchemes();
 
-  const addService = useAddFacilityService();
-  const removeService = useRemoveFacilityService();
-  const addInsurance = useAddFacilityInsurance();
-  const removeInsurance = useRemoveFacilityInsurance();
+  const addService = useAdminAddFacilityService();
+  const removeService = useAdminRemoveFacilityService();
+  const addInsurance = useAdminAddFacilityInsurance();
+  const removeInsurance = useAdminRemoveFacilityInsurance();
 
   const [selectedService, setSelectedService] = useState('');
   const [selectedInsurance, setSelectedInsurance] = useState('');

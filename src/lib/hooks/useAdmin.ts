@@ -215,7 +215,7 @@ export function useRemoveOrganizationInsurance() {
 
 // ─── FACILITY ASSETS HOOKS ────────────────────────────────────────
 
-export function useAddFacilityService() {
+export function useAdminAddFacilityService() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, serviceId }: { id: number; serviceId: number }) => {
@@ -241,7 +241,7 @@ export function useAddFacilityService() {
   });
 }
 
-export function useRemoveFacilityService() {
+export function useAdminRemoveFacilityService() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, serviceId }: { id: number; serviceId: number }) => {
@@ -272,7 +272,7 @@ export function useRemoveFacilityService() {
   });
 }
 
-export function useAddFacilityInsurance() {
+export function useAdminAddFacilityInsurance() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, insuranceId }: { id: number; insuranceId: number }) => {
@@ -298,7 +298,7 @@ export function useAddFacilityInsurance() {
   });
 }
 
-export function useRemoveFacilityInsurance() {
+export function useAdminRemoveFacilityInsurance() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, insuranceId }: { id: number; insuranceId: number }) => {
